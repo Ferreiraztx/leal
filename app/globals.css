@@ -909,8 +909,7 @@ button {
 }
 
 .quote-summary {
-  position: sticky;
-  top: 105px;
+  position: static;
   padding: 30px;
   background: var(--forest);
   color: var(--ink);
