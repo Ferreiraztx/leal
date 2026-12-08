@@ -10,6 +10,8 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Moon,
+  Sun,
   X,
 } from "lucide-react";
 
@@ -108,6 +110,17 @@ export default function Home() {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
   useEffect(() => {
+    let savedTheme: string | null = null;
+    try {
+      savedTheme = window.localStorage.getItem("leal-theme");
+    } catch (error) {
+      console.error("Não foi possível carregar o tema salvo.", error);
+    }
+
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+
     const loadingTimeout = window.setTimeout(() => setIsLoading(false), 900);
     let previousScrollY = window.scrollY;
 
@@ -155,6 +168,16 @@ export default function Home() {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const toggleTheme = () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem("leal-theme", nextTheme);
+    } catch (error) {
+      console.error("Não foi possível salvar o tema escolhido.", error);
+    }
+  };
 
   return (
     <>
@@ -209,6 +232,16 @@ export default function Home() {
           >
             <InstagramIcon size={17} strokeWidth={1.7} />
           </a>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label="Alternar entre tema claro e escuro"
+            title="Alternar entre tema claro e escuro"
+          >
+            <Sun className="theme-toggle__sun" size={17} />
+            <Moon className="theme-toggle__moon" size={17} />
+          </button>
           <a
             className="button button--dark header-cta"
             href="#orcamento"
