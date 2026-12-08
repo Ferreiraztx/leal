@@ -13,11 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Móveis Planejados | Móveis sob medida",
+  title: "Leal Móveis | Móveis planejados sob medida",
   description:
-    "Projetos personalizados em móveis planejados com design premium, visualização 3D e instalação especializada.",
+    "Móveis planejados 100% MDF, com entrega e montagem rápida em Curitiba e região. Conheça a Leal Móveis.",
   icons: {
-    icon: "/favicon.png",
+    icon: "/logo.jpg",
   },
 };
 
@@ -31,7 +31,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-neutral-950 text-white">{children}</body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
