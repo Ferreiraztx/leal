@@ -6,7 +6,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Camera,
   Check,
   MapPin,
   Menu,
@@ -63,6 +62,32 @@ const NAV_ITEMS = [
   { label: "Como fazemos", href: "#processo" },
   { label: "Orçamento", href: "#orcamento" },
 ];
+
+function InstagramIcon({
+  size = 18,
+  strokeWidth = 1.8,
+}: {
+  size?: number;
+  strokeWidth?: number;
+}) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -182,7 +207,7 @@ export default function Home() {
             rel="noreferrer"
             aria-label="Instagram da Leal Móveis"
           >
-            <Camera size={17} strokeWidth={1.7} />
+            <InstagramIcon size={17} strokeWidth={1.7} />
           </a>
           <a
             className="button button--dark header-cta"
@@ -326,9 +351,7 @@ export default function Home() {
             {PROJECTS.map((project) => (
               <a
                 className={`project-card ${project.className} reveal`}
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
+                href="#orcamento"
                 key={project.name}
               >
                 <div className="project-image-wrap">
@@ -359,9 +382,7 @@ export default function Home() {
             <span>Uma ideia começa com uma boa conversa.</span>
             <a
               className="text-link text-link--dark"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
+              href="#orcamento"
             >
               Fale sobre o seu projeto <ArrowRight size={16} />
             </a>
@@ -405,9 +426,7 @@ export default function Home() {
             </div>
             <a
               className="button button--outline-light"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
+              href="#orcamento"
             >
               Conheça nosso trabalho <ArrowUpRight size={16} />
             </a>
@@ -422,12 +441,10 @@ export default function Home() {
               <span>Atendemos Curitiba e região.</span>
             </p>
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Converse com a Leal Móveis no WhatsApp"
+              href="#orcamento"
+              aria-label="Peça um orçamento para seu projeto"
             >
-              Converse com a Leal <ArrowRight size={16} />
+              Peça um orçamento <ArrowRight size={16} />
             </a>
           </div>
         </section>
@@ -550,38 +567,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="contact-section reveal" id="contato">
-          <span className="contact-orbit contact-orbit--one" aria-hidden="true" />
-          <span className="contact-orbit contact-orbit--two" aria-hidden="true" />
-          <p className="eyebrow eyebrow--light">Seu próximo ambiente começa aqui</p>
-          <h2>
-            Vamos fazer
-            <br />
-            <em>acontecer?</em>
-          </h2>
-          <p className="contact-description">
-            Conte pra gente o que você está imaginando. A conversa começa sem
-            compromisso.
-          </p>
-          <a
-            className="button button--gold contact-button"
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MessageCircle size={17} />
-            Chamar no WhatsApp
-            <ArrowUpRight size={16} />
-          </a>
-          <a
-            className="contact-instagram"
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Camera size={15} /> Acompanhe a Leal no Instagram
-          </a>
-        </section>
       </main>
 
       <footer className="site-footer">
@@ -590,11 +575,14 @@ export default function Home() {
             className="brand-logo brand-logo--footer"
             src="/logo.jpg"
             alt=""
-            width={88}
-            height={88}
+            width={72}
+            height={72}
           />
         </a>
-        <p>Móveis planejados sob medida, Curitiba e região</p>
+        <div className="footer-copy">
+          <p>Móveis planejados sob medida, Curitiba e região</p>
+          <span className="footer-credit">© {new Date().getFullYear()} Leal Móveis</span>
+        </div>
         <a
           className="footer-instagram"
           href={INSTAGRAM_URL}
@@ -602,9 +590,9 @@ export default function Home() {
           rel="noreferrer"
           aria-label="Instagram da Leal Móveis"
         >
-          <Camera size={17} />
+          <InstagramIcon size={17} strokeWidth={1.8} />
+          <span>Instagram</span>
         </a>
-        <span className="footer-credit">© {new Date().getFullYear()} Leal Móveis</span>
       </footer>
     </>
   );
