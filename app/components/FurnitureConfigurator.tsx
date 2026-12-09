@@ -6,7 +6,13 @@ import { ArrowRight, Smartphone } from "lucide-react";
 
 type ModelAxis = "width" | "height" | "depth";
 type ModelBounds = Record<ModelAxis, number>;
-type FurnitureType = "wardrobe" | "tv-rack" | "kitchen" | "desk";
+type FurnitureType =
+  | "wardrobe"
+  | "wardrobe-linea"
+  | "wardrobe-sliding"
+  | "tv-rack"
+  | "kitchen"
+  | "desk";
 type FurnitureDefinition = {
   id: FurnitureType;
   label: string;
@@ -34,13 +40,33 @@ type FurnitureConfiguratorProps = {
 const FURNITURE_TYPES = [
   {
     id: "wardrobe",
-    label: "Guarda-roupa",
+    label: "Guarda-roupa branco clássico",
     description: "Armário branco com portas molduradas e puxadores dourados.",
     environment: "Closet",
     modelPath: "/models/wardrobe.glb",
     modelBounds: { width: 1.132, height: 1.9, depth: 0.512 },
     referenceAxis: "height",
     referenceCentimeters: 220,
+  },
+  {
+    id: "wardrobe-linea",
+    label: "Guarda-roupa amadeirado",
+    description: "Estrutura em carvalho com painéis em tecido verde sálvia.",
+    environment: "Closet",
+    modelPath: "/models/wardrobe-linea-120.glb",
+    modelBounds: { width: 1.23, height: 2.12, depth: 0.68 },
+    referenceAxis: "height",
+    referenceCentimeters: 212,
+  },
+  {
+    id: "wardrobe-sliding",
+    label: "Guarda-roupa com portas de correr",
+    description: "Modelo amplo com acabamento amadeirado e detalhes grafite.",
+    environment: "Closet",
+    modelPath: "/models/wardrobe-sliding-door.glb",
+    modelBounds: { width: 2.4, height: 2.3, depth: 0.713 },
+    referenceAxis: "width",
+    referenceCentimeters: 240,
   },
   {
     id: "tv-rack",
@@ -91,27 +117,31 @@ function getFurnitureDimensions(furniture: FurnitureDefinition): FurnitureDimens
   };
 }
 
-function updateDimensionHotspots(viewer: ModelViewerElement, furniture: FurnitureDefinition) {
+function updateDimensionHotspots(
+  viewer: ModelViewerElement,
+  furniture: FurnitureDefinition,
+  center: { x: number; y: number; z: number },
+) {
   const scale = getModelScale(furniture);
   const dimensions = getFurnitureDimensions(furniture);
   const width = furniture.modelBounds.width * scale;
   const height = furniture.modelBounds.height * scale;
   const depth = furniture.modelBounds.depth * scale;
-  const frontZ = depth / 2 + 0.04;
-  const labelY = -height / 2 + Math.min(0.12, height * 0.12);
-  const sideX = width / 2 - Math.min(0.18, width * 0.14);
+  const frontZ = center.z + depth / 2 + 0.04;
+  const labelY = center.y - height / 2 + Math.min(0.12, height * 0.12);
+  const sideX = center.x + width / 2 - Math.min(0.18, width * 0.14);
   const hotspots = [
     {
       slot: "hotspot-width",
       label: "Largura",
       value: dimensions.width,
-      position: `0m ${labelY.toFixed(3)}m ${frontZ.toFixed(3)}m`,
+      position: `${center.x.toFixed(3)}m ${labelY.toFixed(3)}m ${frontZ.toFixed(3)}m`,
     },
     {
       slot: "hotspot-height",
       label: "Altura",
       value: dimensions.height,
-      position: `${sideX.toFixed(3)}m 0m ${frontZ.toFixed(3)}m`,
+      position: `${sideX.toFixed(3)}m ${center.y.toFixed(3)}m ${frontZ.toFixed(3)}m`,
     },
     {
       slot: "hotspot-depth",
@@ -223,6 +253,12 @@ export default function FurnitureConfigurator({
     let viewer: ModelViewerElement | null = null;
     const handleLoad = () => {
       if (active && viewer) {
+        const center = viewer.getBoundingBoxCenter();
+        viewer.setAttribute(
+          "camera-target",
+          `${center.x.toFixed(3)}m ${center.y.toFixed(3)}m ${center.z.toFixed(3)}m`,
+        );
+        updateDimensionHotspots(viewer, configurationRef.current.type, center);
         setArSupported(viewer.canActivateAR);
         setModelLoading(false);
       }
@@ -278,8 +314,10 @@ export default function FurnitureConfigurator({
     viewer.setAttribute("alt", `Visualização 3D de ${selectedFurniture.label}`);
     viewer.setAttribute("camera-target", "0m 0m 0m");
     viewer.setAttribute("camera-orbit", `35deg 72deg ${cameraDistance.toFixed(2)}m`);
+    viewer
+      .querySelectorAll(".furniture-dimension-hotspot")
+      .forEach((hotspot) => hotspot.remove());
     viewer.src = selectedFurniture.modelPath;
-    updateDimensionHotspots(viewer, selectedFurniture);
   }, [selectedFurniture, viewerReady]);
 
   const chooseFurniture = (item: FurnitureDefinition) => {
@@ -292,6 +330,7 @@ export default function FurnitureConfigurator({
       const dimensions = getFurnitureDimensions(configuration.type);
       const details = [
         `Modelo 3D de referência: ${configuration.type.label}`,
+        `acabamento de referência: ${configuration.type.description}`,
         `medidas aproximadas ${dimensions.width} × ${dimensions.height} × ${dimensions.depth} cm`,
         "cores e detalhes de acabamento devem ser definidos no projeto",
       ].join("; ");
@@ -383,7 +422,8 @@ export default function FurnitureConfigurator({
           {arSupported === false && (
             <p className="furniture-ar-note">
               <Smartphone size={15} />
-              A visualização na câmera exige WebXR, HTTPS e um aparelho compatível.
+              A visualização na câmera requer um celular e navegador
+              compatíveis e conexão segura (HTTPS).
             </p>
           )}
           {arSupported && (
