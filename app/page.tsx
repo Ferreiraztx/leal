@@ -136,10 +136,6 @@ export default function Home() {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      heroVideoRef.current?.pause();
-    }
-
     const revealElements = document.querySelectorAll<HTMLElement>(".reveal");
     const motionPreference = window.matchMedia(
       "(prefers-reduced-motion: no-preference)",
@@ -185,6 +181,7 @@ export default function Home() {
   const addFurnitureConfigurationToQuote = (
     details: string,
     environment: string,
+    scrollToQuote = true,
   ) => {
     const previousEnvironment = simulatorEnvironmentRef.current;
     setSelectedEnvironments((current) => {
@@ -204,11 +201,13 @@ export default function Home() {
         .trim();
       return [additionalDetails, details].filter(Boolean).join("\n");
     });
-    window.setTimeout(() => {
-      document.getElementById("orcamento")?.scrollIntoView({
-        behavior: "smooth",
-      });
-    }, 0);
+    if (scrollToQuote) {
+      window.setTimeout(() => {
+        document.getElementById("orcamento")?.scrollIntoView({
+          behavior: "smooth",
+        });
+      }, 0);
+    }
   };
 
   return (
@@ -362,7 +361,15 @@ export default function Home() {
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
+              onCanPlay={() => {
+                const video = heroVideoRef.current;
+                if (video?.paused) {
+                  void video.play().catch((error: unknown) => {
+                    console.error("Não foi possível iniciar o vídeo do destaque.", error);
+                  });
+                }
+              }}
               poster="/cozinha.png"
               aria-hidden="true"
             >

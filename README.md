@@ -22,7 +22,9 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Simulador 3D
 
-The home page includes a parametric 3D configurator for wardrobes, TV racks, kitchen counters, and desks. Visitors can adjust dimensions in centimeters, choose finishes and available furniture details, view width, height, and depth labels on the model, and transfer the configuration to the quote form. The camera-based AR view is available on compatible mobile devices when the site is served over HTTPS; dimension labels are shown in WebXR mode and may be hidden by native AR viewers. The model is illustrative; final measurements and specifications must be confirmed with Leal.
+The home page includes a 3D viewer with ready-made, textured GLB assets for a wardrobe, TV rack, kitchen cabinet, and desk. Visitors can rotate each model, view its reference dimensions, and transfer the selection to the quote form. On compatible mobile devices over HTTPS, the WebXR camera view shows the selected model at its reference size and can save the selection to the quote. The assets are static models: colors and furniture details are not editable in the viewer, and final measurements and specifications must be confirmed with Leal.
+
+The GLB assets are from Mint's free furniture library and are published under CC0 1.0: [Bedroom Wardrobe](https://mint.gg/free-3d-models/bedroom-wardrobe), [TV Stand Cabinet](https://mint.gg/free-3d-models/tv-stand-cabinet), [Kitchen Cabinet](https://mint.gg/free-3d-models/kitchen-cabinet), and [Wooden Office Desk](https://mint.gg/free-3d-models/wooden-office-desk). Their embedded node scales were adjusted to plausible reference sizes. The models are 3D references, not scans of specific physical products.
 
 ## Learn More
 
