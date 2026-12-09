@@ -879,6 +879,7 @@ html[data-theme="light"] .theme-toggle__moon {
 
 .furniture-ar-button {
   position: absolute;
+  z-index: 20;
   right: 22px;
   bottom: 56px;
   display: inline-flex;
