@@ -146,7 +146,7 @@ function createModelViewer(
   viewer.setAttribute("camera-controls", "");
   viewer.setAttribute("touch-action", "pan-y");
   viewer.setAttribute("ar", "");
-  viewer.setAttribute("ar-modes", "webxr");
+  viewer.setAttribute("ar-modes", "webxr scene-viewer quick-look");
   viewer.setAttribute("ar-scale", "fixed");
   viewer.setAttribute("loading", "eager");
   viewer.setAttribute("shadow-intensity", "1");
