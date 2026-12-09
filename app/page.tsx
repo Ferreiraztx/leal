@@ -102,6 +102,7 @@ export default function Home() {
   const [selectedStyle, setSelectedStyle] = useState(STYLES[0]);
   const [projectDetails, setProjectDetails] = useState("");
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const simulatorEnvironmentRef = useRef<string | null>(null);
 
   const whatsappMessage = [
     "Olá! Vim pelo site da Leal Móveis e gostaria de conversar sobre meu projeto.",
@@ -181,14 +182,24 @@ export default function Home() {
     }
   };
 
-  const addFurnitureConfigurationToQuote = (details: string) => {
-    setSelectedEnvironments((current) =>
-      current.includes("Closet") ? current : [...current, "Closet"],
-    );
+  const addFurnitureConfigurationToQuote = (
+    details: string,
+    environment: string,
+  ) => {
+    const previousEnvironment = simulatorEnvironmentRef.current;
+    setSelectedEnvironments((current) => {
+      const withoutPreviousSimulatorEnvironment = previousEnvironment
+        ? current.filter((item) => item !== previousEnvironment)
+        : current;
+      return withoutPreviousSimulatorEnvironment.includes(environment)
+        ? withoutPreviousSimulatorEnvironment
+        : [...withoutPreviousSimulatorEnvironment, environment];
+    });
+    simulatorEnvironmentRef.current = environment;
     setProjectDetails((current) => {
       const additionalDetails = current
         .split("\n")
-        .filter((line) => !line.startsWith("Armário para closet:"))
+        .filter((line) => !line.startsWith("Configuração do simulador:"))
         .join("\n")
         .trim();
       return [additionalDetails, details].filter(Boolean).join("\n");
