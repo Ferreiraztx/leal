@@ -14,6 +14,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
+import FurnitureConfigurator from "./components/FurnitureConfigurator";
 
 const WHATSAPP_NUMBER = "5541995727275";
 const INSTAGRAM_URL = "https://www.instagram.com/lealmoveis_/";
@@ -61,6 +62,7 @@ const PROJECTS = [
 
 const NAV_ITEMS = [
   { label: "Ambientes", href: "#ambientes" },
+  { label: "Simulador 3D", href: "#simulador" },
   { label: "Como fazemos", href: "#processo" },
   { label: "Orçamento", href: "#orcamento" },
 ];
@@ -177,6 +179,25 @@ export default function Home() {
     } catch (error) {
       console.error("Não foi possível salvar o tema escolhido.", error);
     }
+  };
+
+  const addFurnitureConfigurationToQuote = (details: string) => {
+    setSelectedEnvironments((current) =>
+      current.includes("Closet") ? current : [...current, "Closet"],
+    );
+    setProjectDetails((current) => {
+      const additionalDetails = current
+        .split("\n")
+        .filter((line) => !line.startsWith("Armário para closet:"))
+        .join("\n")
+        .trim();
+      return [additionalDetails, details].filter(Boolean).join("\n");
+    });
+    window.setTimeout(() => {
+      document.getElementById("orcamento")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }, 0);
   };
 
   return (
@@ -421,6 +442,10 @@ export default function Home() {
             </a>
           </div>
         </section>
+
+        <FurnitureConfigurator
+          onUseConfiguration={addFurnitureConfigurationToQuote}
+        />
 
         <section className="craft-section reveal" id="processo">
           <div className="craft-image">

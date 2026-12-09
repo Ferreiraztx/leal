@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Simulador 3D
+
+The home page includes a parametric wardrobe preview. Visitors can adjust its width, height, depth, and finish, rotate the model, and transfer the selected configuration to the quote form. The camera-based AR view is available on compatible mobile devices when the site is served over HTTPS. The model is illustrative; final measurements and specifications must be confirmed with Leal.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
