@@ -487,6 +487,56 @@ function createModelViewer(container: HTMLDivElement, furnitureLabel: string) {
   return viewer;
 }
 
+function updateDimensionHotspots(
+  viewer: ModelViewerElement,
+  width: number,
+  height: number,
+  depth: number,
+) {
+  const widthMeters = width / 100;
+  const heightMeters = height / 100;
+  const depthMeters = depth / 100;
+  const frontZ = depthMeters / 2 + 0.04;
+  const labelY = Math.min(0.12, heightMeters * 0.12);
+  const sideX = widthMeters / 2 - Math.min(0.18, widthMeters * 0.14);
+  const dimensions = [
+    {
+      slot: "hotspot-width",
+      label: "Largura",
+      value: width,
+      position: `0m ${labelY.toFixed(3)}m ${frontZ.toFixed(3)}m`,
+    },
+    {
+      slot: "hotspot-height",
+      label: "Altura",
+      value: height,
+      position: `${sideX.toFixed(3)}m ${(heightMeters / 2).toFixed(3)}m ${frontZ.toFixed(3)}m`,
+    },
+    {
+      slot: "hotspot-depth",
+      label: "Profundidade",
+      value: depth,
+      position: `${sideX.toFixed(3)}m ${(labelY + Math.min(0.28, heightMeters * 0.2)).toFixed(3)}m ${frontZ.toFixed(3)}m`,
+    },
+  ];
+
+  viewer
+    .querySelectorAll(".furniture-dimension-hotspot")
+    .forEach((hotspot) => hotspot.remove());
+  dimensions.forEach(({ slot, label, value, position }) => {
+    const hotspot = document.createElement("span");
+    hotspot.slot = slot;
+    hotspot.className = "furniture-dimension-hotspot";
+    hotspot.setAttribute("data-position", position);
+    hotspot.setAttribute("data-normal", "0m 0m 1m");
+    hotspot.setAttribute("data-visibility-attribute", "visible");
+    hotspot.setAttribute("aria-label", `${label}: ${value} centímetros`);
+    hotspot.setAttribute("role", "note");
+    hotspot.textContent = `${label} ${value} cm`;
+    viewer.append(hotspot);
+  });
+}
+
 function DimensionControl({
   label,
   value,
@@ -696,6 +746,7 @@ export default function FurnitureConfigurator({
         viewer.setAttribute("alt", `Visualização 3D de ${selectedFurniture.label}`);
         viewer.setAttribute("camera-target", `0m ${(height / 200).toFixed(2)}m 0m`);
         viewer.setAttribute("camera-orbit", `35deg 72deg ${cameraDistance.toFixed(2)}m`);
+        updateDimensionHotspots(viewer, width, height, depth);
         viewer.src = modelUrl;
         setModelLoading(false);
       } catch (error) {
@@ -803,7 +854,7 @@ export default function FurnitureConfigurator({
             </div>
           )}
           <p className="furniture-preview__hint">
-            Arraste para girar · Use dois dedos para aproximar
+            Arraste para girar · Cotas acompanham o móvel
           </p>
         </div>
 
@@ -976,8 +1027,9 @@ export default function FurnitureConfigurator({
           </button>
           <p className="furniture-disclaimer">
             As medidas são ajustáveis em centímetros e a escala do modelo acompanha
-            os valores escolhidos. Projeto final e viabilidade devem ser confirmados
-            com a equipe Leal.
+            os valores escolhidos. Na câmera, as cotas aparecem no modo WebXR;
+            alguns modos de AR nativos podem ocultar essas etiquetas. Projeto final
+            e viabilidade devem ser confirmados com a equipe Leal.
           </p>
         </div>
       </div>

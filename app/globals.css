@@ -807,6 +807,26 @@ html[data-theme="light"] .theme-toggle__moon {
   --progress-mask: #e8e2d9;
 }
 
+.furniture-viewer model-viewer .furniture-dimension-hotspot {
+  display: block;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 2px;
+  background: rgba(31, 32, 29, 0.88);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.furniture-dimension-hotspot:not([data-visible]) {
+  opacity: 0.24;
+}
+
 .furniture-ar-button {
   position: absolute;
   right: 22px;

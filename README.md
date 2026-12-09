@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Simulador 3D
 
-The home page includes a parametric 3D configurator for wardrobes, TV racks, kitchen counters, and desks. Visitors can adjust dimensions in centimeters, choose finishes and available furniture details, rotate the model, and transfer the configuration to the quote form. The camera-based AR view is available on compatible mobile devices when the site is served over HTTPS. The model is illustrative; final measurements and specifications must be confirmed with Leal.
+The home page includes a parametric 3D configurator for wardrobes, TV racks, kitchen counters, and desks. Visitors can adjust dimensions in centimeters, choose finishes and available furniture details, view width, height, and depth labels on the model, and transfer the configuration to the quote form. The camera-based AR view is available on compatible mobile devices when the site is served over HTTPS; dimension labels are shown in WebXR mode and may be hidden by native AR viewers. The model is illustrative; final measurements and specifications must be confirmed with Leal.
 
 ## Learn More
 
