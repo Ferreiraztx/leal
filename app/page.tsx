@@ -465,66 +465,6 @@ export default function Home() {
           onUseConfiguration={addFurnitureConfigurationToQuote}
         />
 
-        <section className="craft-section reveal" id="processo">
-          <div className="craft-image">
-            <Image
-              src="/home.png"
-              alt="Home office planejado com bancada, armários e iluminação acolhedora"
-              fill
-              sizes="(max-width: 760px) 100vw, 50vw"
-            />
-            <span className="craft-image-label">Detalhes que fazem a diferença</span>
-          </div>
-          <div className="craft-copy">
-            <p className="eyebrow eyebrow--light">Do primeiro papo à montagem</p>
-            <h2>
-              Pensado para
-              <br />
-              <em>caber na sua vida.</em>
-            </h2>
-            <p className="craft-description">
-              A gente escuta o que você precisa, planeja cada detalhe e cuida
-              para que o resultado faça sentido no seu dia a dia.
-            </p>
-            <div className="craft-points">
-              <div>
-                <span className="craft-point-icon"><Check size={13} /></span>
-                <span>Conversa e projeto sob medida</span>
-              </div>
-              <div>
-                <span className="craft-point-icon"><Check size={13} /></span>
-                <span>Móveis 100% MDF</span>
-              </div>
-              <div>
-                <span className="craft-point-icon"><Check size={13} /></span>
-                <span>Entrega e montagem rápida</span>
-              </div>
-            </div>
-            <a
-              className="button button--outline-light"
-              href="#orcamento"
-            >
-              Conheça nosso trabalho <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </section>
-
-        <section className="location-strip">
-          <div className="location-inner">
-            <MapPin size={17} strokeWidth={1.7} />
-            <p>
-              <strong>Da nossa oficina para o seu lar.</strong>
-              <span>Atendemos Curitiba e região.</span>
-            </p>
-            <a
-              href="#orcamento"
-              aria-label="Peça um orçamento para seu projeto"
-            >
-              Peça um orçamento <ArrowRight size={16} />
-            </a>
-          </div>
-        </section>
-
         <section className="quote-section reveal" id="orcamento">
           <div className="quote-heading">
             <p className="eyebrow eyebrow--muted">Um orçamento com a sua cara</p>
